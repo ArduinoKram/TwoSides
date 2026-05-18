@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Two Sides | Твій гід у вирішенні конфліктів</title>
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --secondary: #ff7675;
+            --background: #f8f9fa;
+            --card-bg: #ffffff;
+            --text: #2d3436;
+            --accent: #00cec9;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Секція цитат */
+        .quotes-section {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 3rem;
+            text-align: center;
+            border-left: 5px solid var(--secondary);
+        }
+
+        .quote {
+            font-style: italic;
+            font-size: 1.2rem;
+            color: #4a4a4a;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quote-author {
+            margin-top: 0.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        /* Інтерактивні картки */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .conflict-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #eef2f3;
+        }
+
+        .conflict-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+        }
+
+        .badge {
+            background-color: rgba(108, 92, 231, 0.1);
+            color: var(--primary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 0.8rem;
+        }
+
+        .conflict-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+            color: #2d3436;
+        }
+
+        .solution-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.7rem 1.2rem;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        .solution-btn:hover {
+            background-color: #5b4cc4;
+        }
+
+        .solution-content {
+            display: none;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px dashed #c8d6e5;
+            background-color: #f9f8ff;
+            padding: 1rem;
+            border-radius: 12px;
+        }
+
+        .solution-content h4 {
+            color: #10ac84;
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #888;
+            font-size: 0.9rem;
+            margin-top: 4rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>☯️ Two Sides ☯️</h1>
+        <p>Твій інтерактивний простір для порозуміння. 10 ситуацій — 10 кроків назустріч.</p>
+    </header>
+
+    <div class="container">
+        
+        <section class="quotes-section">
+            <div class="quote" id="quote-text">"Найвища форма любові — це бути поруч з кимось, хто вміє слухати."</div>
+            <div class="quote-author" id="quote-author">— Карл Роджерс</div>
+        </section>
+
+        <h2 style="margin-bottom: 1.5rem; text-align: center;">Розбір життєвих ситуацій</h2>
+        
+        <div class="grid">
+            
+            <div class="conflict-card">
+                <span class="badge">Ситуація 1</span>
+                <h3>Він/Вона довго не відповідає на повідомлення в соцмережах</h3>
+                <button class="solution-btn" onclick="toggleSolution(this)">Що робити?</button>
+                <div class="solution-content">
+                    <h4>💡 Рішення:</h4>
+                    <p>Не накручуй себе і не влаштовуй спам-атаку. Людина може бути зайнята, втомлена або просто відпочиває від екрана. Замість звинувачень «Ти мене ігноруєш», скажи: «Привіт! Хвилююся, чи все ок? Звільнишся — майкни».</p>
+                </div>
+            </div>
+
+            <div class="conflict-card">
+                <span class="badge">Ситуація 2</span>
+                <h3>Ревнощі до друзів протилежної статі</h3>
+                <button class="solution-btn" onclick="toggleSolution(this)">Що робити?</button>
+                <div class="solution-content">
+                    <h4>💡 Рішення:</h4>
+                    <p>Заборона спілкуватися з друзями — це шлях до розриву. Познайомся з цими друзями ближче. Якщо тривога не зникає, чесно скажи: «Мені стає трішки ніяково, коли ви гуляєте вдвох. Обійми мене і заспокой, що все добре».</p>
+                </div>
+            </div>
+
+            <div class="conflict-card">
+                <span class="badge">Ситуація 3</span>
+                <h3>Різні погляди на проведення вільного часу</h3>
+                <button class="solution-btn" onclick="toggleSolution(this)">Що робити?</button>
+                <div class="solution-content">
+                    <h4>💡 Рішення:</h4>
+                    <p>Шукайте компроміс 50/50. Цєї суботи ви йдете на комп'ютерний турнір чи футбол, а наступної — на пікнік чи в кіно на романтичну комедію. Мати власні хобі окремо один від одного — це теж нормально і здорово.</p>
+                </div>
+            </div>
+
+            <div class="conflict-card">
+                <span class="badge">Ситуація 4</span>
+                <h3>Конфлікт через «минуле» (колишніх)</h3>
+                <button class="solution-btn" onclick="toggleSolution(this)">Що робити?</button>
+                <div class="solution-content">
+                    <h4>💡 Рішення:</h4>
+                    <p>Минуле залишається в минулому. Якщо партнер вибрав тебе, значить ти для нього — в пріоритеті. Домовтеся «на березі» не згадувати колишніх під час сварок, бо це лише б'є по самооцінці.</p>
+                </div>
+            </div>
+
+            <div class="conflict-card">
+                <span class="badge">Ситуація 5</span>
+                <h3>Публічні образи або жарти, які зачіпають</h3>
+                <button class="solution-btn" onclick="toggleSolution(this)">Що робити?</button>
+                <div class="solution-content">
+                    <h4>💡 Рішення:</h4>
+                    <p>Ніколи не з'ясовуйте стосунки при друзях. Стерпи момент, але наодинці чітко скажи: «Твій жарт про мене при компанії був образливим. Будь ласка, не роби так більше, мені було неприємно».</p>
+                </div>
+            </div>
+
+            <div class="conflict-card">
+                <span class="badge">Ситуація 6</span>
+                <h3>Він/Вона занадто контролює: де ти, з ким і в чому вдягнений(-а)</h3>
+                <button class="solution-btn" onclick="toggleSolution(this)">Що робити?</button>
+                <div class="solution-content">
+                    <h4>💡 Рішення:</h4>
+                    <p>Гіперконтроль — це не прояв любові, а прояв невпевненості. Окресли кордони: «Я люблю тебе, але маю право на особистий простір і вибір одягу. Довіряй мені, як я довіряю тобі».</p>
+                </div>
+            </div>
+
+            <div class="conflict-card">
+                <span class="badge">Ситуація 7</span>
+                <h3>Сварки через недомовленість («Здогадайся сам(-а), чому я образилась/вся»)</h3>
+                <button class="solution-btn" onclick="toggleSolution(this)">Що робити?</button>
+                <div class="solution-content">
+                    <h4>💡 Рішення:</h4>
+                    <p>Люди не вміють читати думки. Навіть якщо тобі 16, вчися говорити прямо: «Я образився, тому що ти забула про нашу зустріч», замість того, щоб грати в мовчанку три дні.</p>
+                </div>
+            </div>
+
+            <div class="conflict-card">
+                <span class="badge">Ситуація 8</span>
+                <h3>Вплив думки батьків або друзів на ваші стосунки</h3>
+                <button class="solution-btn" onclick="toggleSolution(this)">Що робити?</button>
+                <div class="solution-content">
+                    <h4>💡 Рішення:</h4>
+                    <p>Слухати поради — ок, але рішення приймаєте ви вдвох. Якщо друзі кажуть «кидай його/її» через дрібницю, подумай, чи не керуються вони заздрістю. Обговорюйте проблеми всередині пари.</p>
+                </div>
+            </div>
+
+            <div class="conflict-card">
+                <span class="badge">Ситуація 9</span>
+                <h3>Забуті важливі дати чи обіцянки</h3>
+                <button class="solution-btn" onclick="toggleSolution(this)">Що робити?</button>
+                <div class="solution-content">
+                    <h4>💡 Рішення:</h4>
+                    <p>Забудькуватість не дорівнює байдужості. У підлітків тонна стресу (навчання, іспити). Замість скандалу, подаруй кумедний нагадувач або просто внесіть важливі для вас дати у спільний гугл-календар.</p>
+                </div>
+            </div>
+
+            <div class="conflict-card">
+                <span class="badge">Ситуація 10</span>
+                <h3>Конфлікт під час віртуального спілкування (не так зрозумів тональність тексту)</h3>
+                <button class="solution-btn" onclick="toggleSolution(this)">Що робити?</button>
+                <div class="solution-content">
+                    <h4>💡 Рішення:</h4>
+                    <p>Текст не передає міміку та інтонацію. Крапка в кінці речення «Ясно.» може здатися агресією, хоча це не так. Помітили, що переписка заходить у глухий кут? Співрозмовник починає злитись? Наберіть один одного або запишіть голосове.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Тет-а-Тет. Створено з повагою до твоїх почуттів. Побудуймо міцні стосунки разом.</p>
+    </footer>
+
+    <script>
+        // Функція для розгортання інтерактивних карток
+        function toggleSolution(button) {
+            const content = button.nextElementSibling;
+            if (content.style.display === "block") {
+                content.style.style.animation = "fadeout 0.3s";
+                content.style.display = "none";
+                button.textContent = "Що робити?";
+                button.style.backgroundColor = "var(--primary)";
+            } else {
+                content.style.display = "block";
+                button.textContent = "Сховати рішення";
+                button.style.backgroundColor = "var(--secondary)";
+            }
+        }
+
+        // Масив відомих висловів
+        const quotes = [
+            { text: "“Найвища форма любові — це бути поруч з кимось, хто вміє слухати.”", author: "— Карл Роджерс" },
+            { text: "“Протилежність любові — не колір і не ненависть, а байдужість.”", author: "— Елі Візель" },
+            { text: "“Взаємини — це мистецтво. І найбільша розкіш у них — вміння розмовляти.”", author: "— Антуан де Сент-Екзюпері" },
+            { text: "“Щоб кохати людину, не обов'язково у всьому з нею погоджуватися.”", author: "— Стівен Кові" },
+            { text: "“Конфлікт — це не кінець стосунків, це початок нового рівня розуміння.”", author: "— Невідомий психолог" }
+        ];
+
+        let currentQuoteIndex = 0;
+        
+        // Автоматична зміна цитат кожні 7 секунд
+        setInterval(() => {
+            currentQuoteIndex = (currentQuoteIndex + 1) % quotes.length;
+            document.getElementById('quote-text').textContent = quotes[currentQuoteIndex].text;
+            document.getElementById('quote-author').textContent = quotes[currentQuoteIndex].author;
+        }, 7000);
+    </script>
+</body>
+</html>
